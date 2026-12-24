@@ -71,8 +71,10 @@ jobs:
       - name: Tests
         run: pnpm test
 
+      # The runner image already has Chrome's system libraries, so nothing comes from
+      # the slow apt mirrors, and headless runs only need the headless shell.
       - name: Install Playwright browser
-        run: corepack pnpm exec playwright install --with-deps chromium
+        run: corepack pnpm exec playwright install --only-shell chromium
 
       - name: Browser smoke tests
         env:
