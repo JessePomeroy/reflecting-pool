@@ -17,7 +17,8 @@ permissions:
 
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is now 26.04, which this Playwright release does not support.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
@@ -71,8 +72,10 @@ jobs:
       - name: Tests
         run: pnpm test
 
+      # The runner image already has Chrome's system libraries, so nothing comes from
+      # the slow apt mirrors, and headless runs only need the headless shell.
       - name: Install Playwright browser
-        run: corepack pnpm exec playwright install --with-deps chromium
+        run: corepack pnpm exec playwright install --only-shell chromium
 
       - name: Browser smoke tests
         env:
